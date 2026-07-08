@@ -4,7 +4,9 @@ from greeter import Greeter
 # Test that greet() returns "Good morning, Alice!"
 # when the hour is 9 and the user_id is 1 (Alice).
 def test_greet_morning(mocker):
-    pass
+    greeter_instance=Greeter()
+    mocker.patch.object(greeter_instance,"get_current_hour", return_value=9)
+    assert greeter_instance.greet(user_id=1) == "Good morning, Alice!"
 
 
 # Test that greet() returns "Good afternoon, Bob!"
